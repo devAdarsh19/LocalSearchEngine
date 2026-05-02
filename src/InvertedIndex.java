@@ -2,10 +2,8 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class InvertedIndex {
     Map<String, Map<String, List<Integer>>> index = new HashMap<>();
@@ -20,5 +18,14 @@ public class InvertedIndex {
 
     public Map<String, List<Integer>> search(String word) {
         return index.getOrDefault(word, new HashMap<>());
+    }
+
+    public List<Map.Entry<String, List<Integer>>> rankedSearch(String word) {
+        Map<String, List<Integer>> results = search(word);
+
+        return results.entrySet().stream()
+                .sorted(Comparator.comparingInt((Map.Entry<String, List<Integer>> entry) -> entry.getValue().size()).reversed())
+                .collect(Collectors.toList());
+
     }
 }
