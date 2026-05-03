@@ -19,13 +19,4 @@ public class InvertedIndex {
     public Map<String, List<Integer>> search(String word) {
         return index.getOrDefault(word, new HashMap<>());
     }
-
-    public List<Map.Entry<String, List<Integer>>> rankedSearch(String word) {
-        Map<String, List<Integer>> results = search(word);
-
-        return results.entrySet().stream()
-                .sorted(Comparator.comparingInt((Map.Entry<String, List<Integer>> entry) -> entry.getValue().size()).reversed())
-                .collect(Collectors.toList());
-
-    }
 }

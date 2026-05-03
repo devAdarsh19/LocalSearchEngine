@@ -30,22 +30,26 @@ public class Main {
 
             if (word.equals("exit")) break;
 
-            var results = searchEngine.search(word);
+//            var results = searchEngine.search(word);
+            var results = searchEngine.rankedSearch(word);
             printResult(results);
         }
     }
 
-    public static void printResult(Map<String, List<Integer>> results) {
+    public static void printResult(List<Map.Entry<String, List<Integer>>> results) {
         if (results.isEmpty()) {
             System.out.println("No results found. Try again");
             return;
         }
-        for (String filename: results.keySet()) {
-            System.out.printf("File: %s\n", filename);
-            var foundIndices = results.get(filename).stream()
+        for (Map.Entry<String, List<Integer>> entry: results) {
+            String filename = entry.getKey();
+            List<Integer> indices = entry.getValue();
+
+            var finalIndices = indices.stream()
                     .map(String::valueOf)
                     .collect(Collectors.joining(", "));
-            System.out.printf("\tIndices: %s\n", foundIndices);
+
+            System.out.printf("Indices : %s\n", finalIndices);
         }
     }
 }
