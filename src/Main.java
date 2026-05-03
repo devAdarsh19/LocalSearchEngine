@@ -49,6 +49,7 @@ public class Main {
                     .map(String::valueOf)
                     .collect(Collectors.joining(", "));
 
+            System.out.printf("File: %s (frequency: %d)\n", filename, indices.size());
             System.out.printf("Indices : %s\n", finalIndices);
         }
     }
